@@ -325,13 +325,15 @@
         left: 12px;
         right: auto;
       }
+      /* 手機版：面板展開時（預設狀態），直接隱藏右下角的圖例與版權文字，避免擋住面板 */
       .leaflet-bottom.leaflet-right {
-        bottom: calc(46vh + 8px);
-        transition: bottom 0.3s ease;
+        display: none;
       }
-      /* 面板收合時，圖例自動貼回右下角（底部標題列上方） */
+      /* 手機版：面板收合後，圖例重新顯示並貼在右下角（深綠標題列上方） */
       body.sidebar-collapsed .leaflet-bottom.leaflet-right {
-        bottom: 62px;
+        display: block;
+        bottom: 64px;
+        right: 8px;
       }
     }
 
