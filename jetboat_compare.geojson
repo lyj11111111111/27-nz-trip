@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [168.6713, -44.9871]
+      },
+      "properties": {
+        "Date": "1/14",
+        "Name": "1. Shotover Jet（峽谷噴射快艇）",
+        "Category": "快艇比較方案",
+        "Duration": "25 分鐘",
+        "Price": "2,976",
+        "Feature": "經典必玩、極限峽谷貼壁。唯一獲准在狹窄險峻的沙特歐瓦河（Shotover River）峽谷內行駛的噴射快艇，高速貼近岩壁轉彎並進行 360 度甩尾，刺激度最高。",
+        "Recommendation": "追求最刺激與經典體驗（峽谷地形最有壓迫感）",
+        "Pier_Location": "Arthurs Point 峽谷專用碼頭（距市區約 10 分鐘車程）"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [168.6596, -45.0332]
+      },
+      "properties": {
+        "Date": "1/14",
+        "Name": "2. KJet（三水域長程快艇）",
+        "Category": "快艇比較方案",
+        "Duration": "60 分鐘",
+        "Price": "2,876",
+        "Feature": "路線最長、性價比高。從皇后鎮市中心碼頭出發，橫跨瓦卡蒂普湖（Lake Wakatipu）、卡瓦勞河（Kawarau River）與沙特歐瓦河三大水域，時間最長、視野最開闊，適合兼顧觀光與刺激。",
+        "Recommendation": "想看風景且預算精打細算（60 分鐘涵蓋範圍最廣）",
+        "Pier_Location": "皇后鎮市中心主碼頭（Main Town Pier）"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [168.6588, -45.0336]
+      },
+      "properties": {
+        "Date": "1/14",
+        "Name": "3. Thunder Jet（高轉數甩尾快艇）",
+        "Category": "快艇比較方案",
+        "Duration": "30 / 45 / 60 分鐘",
+        "Price": "2,147 / 1,786 / 2,896",
+        "Feature": "彈性時長、高轉數甩尾。同樣從皇后鎮市中心出發，路線涵蓋瓦卡蒂普湖與卡瓦勞河；提供多種時間方案，以頻繁的 360 度高速旋轉（Spins）為賣點，價格門檻較低。",
+        "Recommendation": "預算精打細算或想依行程彈性選時長",
+        "Pier_Location": "皇后鎮市中心碼頭（Steamer Wharf 旁）"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [168.6601, -45.0329]
+      },
+      "properties": {
+        "Date": "1/14",
+        "Name": "4. Hydro Attack（半潛式鯊魚船）",
+        "Category": "快艇比較方案",
+        "Duration": "15 分鐘",
+        "Price": "3,591",
+        "Feature": "半潛式鯊魚造型、水下躍出。非傳統多人快艇，而是形似鯊魚的半潛式雙人座艙（1 名駕駛＋1 名乘客）；可潛入水下再高速衝出水面躍起，體驗最獨特但單價最高。",
+        "Recommendation": "想體驗特殊器材與一對一專人駕駛",
+        "Pier_Location": "皇后鎮市中心碼頭（Lapsley Butson Wharf）"
+      }
+    }
+  ]
+}

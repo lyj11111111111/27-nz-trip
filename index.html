@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 紐西蘭環島自駕與探索地圖</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: #f8fafc;
+      overflow: hidden;
+    }
+    #map { width: 100vw; height: 100vh; background: #f1f5f9; }
+
+    /* 電腦版：左側玻璃擬態導覽面板 */
+    .sidebar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: 360px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s ease, height 0.3s ease;
+    }
+    .sidebar.collapsed { transform: translateX(-380px); }
+
+    .toggle-btn {
+      position: fixed;
+      top: 16px;
+      left: 388px;
+      z-index: 1001;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .sidebar.collapsed + .toggle-btn { left: 16px; }
+
+    /* 面板頂部 */
+    .sidebar-header {
+      padding: 16px 20px 14px;
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .sidebar-header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.5px; }
+    .sidebar-header p { font-size: 12px; opacity: 0.9; margin-top: 3px; }
+
+    /* 分頁切換列 */
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      margin: 10px 14px 6px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 7px 6px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f766e;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* 內容滾動區 */
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 14px 20px;
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-content.active { display: block; }
+
+    /* 搜尋與分類篩選 */
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .search-box:focus { border-color: #0f766e; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    /* 景點卡片 */
+    .spot-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .spot-card:hover {
+      border-color: #0f766e;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+    }
+    .spot-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .spot-title { font-size: 14px; font-weight: 700; color: #1e293b; }
+    .spot-date { font-size: 11px; font-weight: 700; color: #0369a1; margin-right: 5px; }
+    .spot-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .spot-note { font-size: 12px; color: #64748b; margin-top: 4px; line-height: 1.45; }
+
+    /* 分區攻略與穿著卡片 */
+    .guide-card {
+      background: #ffffff;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 11px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .guide-region { font-size: 14px; font-weight: 700; color: #0369a1; margin-bottom: 3px; }
+    .guide-meta { font-size: 11px; font-weight: 600; color: #0f766e; margin-bottom: 5px; }
+    .guide-text { font-size: 12px; color: #334155; line-height: 1.5; margin-bottom: 4px; }
+
+    /* 地圖懸浮預覽標籤 */
+    .spot-tooltip {
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      line-height: 1.5;
+    }
+    .spot-tooltip::before { border-top-color: rgba(15, 23, 42, 0.94); }
+
+    /* 路線圖例面板 */
+    .legend-box {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 9px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+    .legend-title { font-weight: 700; margin-bottom: 3px; color: #0f172a; font-size: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 7px; }
+    .line-sample { width: 22px; height: 0; display: inline-block; }
+
+    /* 地圖點擊彈窗 */
+    .popup-card { min-width: 210px; max-width: 265px; }
+    .popup-header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .popup-date-tag { background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+    .popup-cat-tag { background: #f0fdfa; color: #0f766e; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+    .popup-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; line-height: 1.35; }
+    .popup-note {
+      font-size: 12.5px; color: #334155; line-height: 1.55; background: #f8fafc;
+      padding: 8px 10px; border-radius: 8px; border-left: 3px solid #0f766e; margin-bottom: 9px;
+    }
+    .popup-gmap-btn {
+      display: block; width: 100%; text-align: center; background: #0f766e; color: #ffffff !important;
+      text-decoration: none; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+    }
+    .popup-compare-btn {
+      display: block; width: 100%; text-align: center; background: #f0f9ff; color: #0369a1;
+      border: 1px solid #bae6fd; font-size: 12px; font-weight: 600; padding: 7px 12px;
+      border-radius: 8px; margin-top: 6px; cursor: pointer; transition: background 0.15s;
+    }
+    .popup-compare-btn:hover { background: #e0f2fe; }
+
+    /* 快艇比較彈出視窗 (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 { font-size: 15px; font-weight: 700; }
+    .modal-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body {
+      padding: 14px 18px 18px;
+      overflow-y: auto;
+    }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 8px; overflow: hidden; }
+    .comp-table th { background: #0f766e; color: #fff; padding: 9px 10px; text-align: left; }
+    .comp-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; color: #334155; vertical-align: top; line-height: 1.5; }
+    .comp-table tr:hover td { background: #f0fdfa; }
+
+    .leaflet-top.leaflet-left { top: auto; bottom: 130px; left: auto; right: 16px; }
+
+    /* 手機版響應式 UI */
+    @media (max-width: 768px) {
+      .sidebar {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 46vh;
+        border-radius: 20px 20px 0 0;
+        transform: translateY(0);
+      }
+      .sidebar.collapsed {
+        transform: translateY(calc(46vh - 54px));
+      }
+      .toggle-btn {
+        top: auto;
+        bottom: calc(46vh + 10px);
+        left: 12px;
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+      .sidebar.collapsed + .toggle-btn {
+        left: 12px;
+        bottom: 64px;
+      }
+      .sidebar-header {
+        padding: 12px 16px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .sidebar-header h1 { font-size: 15px; }
+      .sidebar-header p { font-size: 11px; margin-top: 0; }
+      .leaflet-top.leaflet-left {
+        top: 12px;
+        bottom: auto;
+        left: 12px;
+        right: auto;
+      }
+      .leaflet-bottom.leaflet-right {
+        bottom: calc(46vh + 8px);
+        transition: bottom 0.3s ease;
+      }
+    }
+  
+    
+    /* === 景點卡片：無陰影純框線版（游標懸浮 Hover vs 點擊選中 Active） === */
+    .spot-card {
+      box-shadow: none !important;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.16s ease,
+                  border-color 0.16s ease !important;
+      position: relative;
+    }
+    /* 1. 游標懸浮 (Hover)：無陰影 + 純白底 + 深灰外框 + 微幅上移 */
+    .spot-card:hover:not(.active) {
+      background-color: #ffffff !important;
+      border: 1.5px solid #334155 !important;
+      box-shadow: none !important;
+      transform: translateY(-2px) !important;
+    }
+    /* 2. 點擊選中 (Active)：無陰影 + 純白底 + 左側 7px 深綠粗框 + 略微上移 */
+    .spot-card.active {
+      background: #ffffff !important;
+      border: 2px solid #0f766e !important;
+      border-left: 7px solid #0f766e !important;
+      box-shadow: none !important;
+      transform: translateY(-2px) !important;
+      z-index: 10 !important;
+    }
+    .spot-card.active .spot-title {
+      color: #0f766e !important;
+    }
+
+  
+    /* === 搜尋框與分類篩選列置頂 (Sticky，無縫緊貼分頁列) === */
+    #tab-spots {
+      padding-top: 0 !important;
+    }
+    .sticky-filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      margin: 0 -16px 10px -16px;
+      padding: 12px 16px 10px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sticky-filter-bar .filter-pills {
+      margin-bottom: 0 !important;
+    }
+
+  
+    
+
+  
+    
+
+  </style>
+  <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>2027 紐西蘭環島探索地圖</h1>
+      <p>01/08 – 01/23 南島自駕 ＆ 北島鐵道</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('spots', this)">景點清單</button>
+      <button class="tab-btn" onclick="switchTab('guide', this)">步道與穿著</button>
+    </div>
+
+    <div id="tab-spots" class="tab-content active">
+      <div class="sticky-filter-bar">
+        <input type="text" id="searchInput" class="search-box" placeholder="搜尋日期 (如 01/10)、景點或備註..." oninput="applyFilters()" />
+      <div class="filter-pills" id="categoryPills"></div>
+      </div>
+      <div id="spotListContainer"></div>
+    </div>
+
+    <div id="tab-guide" class="tab-content">
+      <div class="guide-card">
+        <div class="guide-region">1. Christchurch ＆ Akaroa</div>
+        <div class="guide-meta">建議停留：1.5 天 ｜ 穿著：短袖＋薄防風外套</div>
+        <div class="guide-text"><strong>重點路線：</strong>紙教堂、雅芳河畔、Akaroa 法式海港小鎮（當天來回並返回 Christchurch 過夜）。</div>
+        <div class="guide-text"><strong>穿著提醒：</strong>一月盛夏白天約 22–26°C，海邊風大建議帶薄風衣與太陽眼鏡。</div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-region">2. Lake Tekapo ＆ Mt. Cook</div>
+        <div class="guide-meta">建議停留：2 天 ｜ 穿著：洋蔥式排汗衣＋防風防水外套</div>
+        <div class="guide-text"><strong>經典步道：</strong>Hooker Valley Track（往返約 3 小時，平緩好走、直面冰河湖）、Mt. John 天文台步道。</div>
+        <div class="guide-text"><strong>穿著提醒：</strong>山區紫外線極強且天氣多變，冰河湖畔風冷，需備防風外套與健行鞋。</div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-region">3. Queenstown, Arrowtown ＆ Wanaka</div>
+        <div class="guide-meta">建議停留：3–4 天 ｜ 穿著：輕便運動服＋保暖中層</div>
+        <div class="guide-text"><strong>經典步道：</strong>Roys Peak（往返 5–6 小時，陡升俯瞰瓦納卡湖，務必清晨出發）、Queenstown Hill。</div>
+        <div class="guide-text"><strong>穿著提醒：</strong>早晚溫差可達 10°C 以上，搭噴射快艇或纜車山頂時風寒效應明顯。</div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-region">4. Te Anau ＆ Milford Sound</div>
+        <div class="guide-meta">建議停留：1.5–2 天 ｜ 穿著：防水雨衣外套＋防蚊液</div>
+        <div class="guide-text"><strong>重點體驗：</strong>鏡湖、The Chasm 步道、峽灣遊船（近距離穿越瀑布水霧）。</div>
+        <div class="guide-text"><strong>穿著提醒：</strong>峽灣年雨量極高，務必穿防水外套，並隨身攜帶防沙蠅（Sandfly）噴霧。</div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-region">5. West Coast, Nelson ＆ Golden Bay</div>
+        <div class="guide-meta">建議停留：3 天 ｜ 穿著：短袖排汗＋涉水涼鞋/健行鞋</div>
+        <div class="guide-text"><strong>經典步道：</strong>Hokitika 峽谷、Punakaiki 千層岩、Abel Tasman 海岸步道與 Te Waikoropupu 藍泉。</div>
+        <div class="guide-text"><strong>穿著提醒：</strong>北部黃金灣日照充足溫暖，適合輕便夏裝與遮陽帽。</div>
+      </div>
+    </div>
+  </aside>
+
+  <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">收合面板</button>
+  <div id="map"></div>
+
+  <!-- 快艇比較彈跳視窗（點擊 Shotover Jet 彈窗內按鈕開啟） -->
+  <div class="modal-backdrop" id="jetboatModal" onclick="if(event.target === this) closeJetboatModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>皇后鎮噴射快艇體驗比較</h2>
+        <button class="modal-close" onclick="closeJetboatModal()" aria-label="關閉">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12px; color:#475569; margin-bottom:10px; line-height:1.5;">
+          點擊任一方案列，地圖會直接飛往該快艇登船位置：
+        </p>
+        <div id="jetboatContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+  <script>
+    const googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      opacity: 0.45,
+      attribution: '&copy; Google Maps'
+    });
+
+    const googleHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      opacity: 0.85,
+      attribution: '&copy; Google Maps'
+    });
+
+    const map = L.map('map', {
+      center: [-43.5, 170.5],
+      zoom: 6,
+      layers: [googleStreets]
+    });
+
+    // 建立專屬渲染層級 Pane：路線層在下方 (420)，景點點位層永遠在最上方 (650)
+    map.createPane('routePane');
+    map.getPane('routePane').style.zIndex = 420;
+
+    map.createPane('spotPane');
+    map.getPane('spotPane').style.zIndex = 650;
+
+    const routeGroup = L.layerGroup().addTo(map);
+    const spotGroup = L.layerGroup().addTo(map);
+
+    const baseMaps = {
+      "清爽街道底圖": googleStreets,
+      "衛星地形混合圖": googleHybrid
+    };
+    const overlayMaps = {
+      "顯示交通路線": routeGroup
+    };
+
+    const isMobile = window.innerWidth <= 768;
+    L.control.layers(baseMaps, overlayMaps, { collapsed: isMobile, position: 'topright' }).addTo(map);
+
+    const legend = L.control({ position: 'bottomright' });
+    legend.onAdd = function () {
+      const div = L.DomUtil.create('div', 'legend-box');
+      div.innerHTML = `
+        <div class="legend-title">交通方式（點擊/懸浮看每日車程）</div>
+        <div class="legend-item"><span class="line-sample" style="border-top: 3.5px dashed #2563eb;"></span> 南島自駕公路</div>
+        <div class="legend-item"><span class="line-sample" style="border-top: 3.5px dashed #0d9488;"></span> 庫克海峽渡輪</div>
+        <div class="legend-item"><span class="line-sample" style="border-top: 3.5px dashed #ea580c;"></span> 北島觀光火車</div>
+        <div class="legend-item"><span class="line-sample" style="border-top: 3.5px dashed #9333ea;"></span> 大眾運輸</div>
+      `;
+      return div;
+    };
+    legend.addTo(map);
+
+    // 格式化日期：將個位數月/日補零為 01/08 格式
+    function formatTwoDigitDate(dateStr) {
+      if (!dateStr) return '';
+      const s = String(dateStr).trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (m) {
+        return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}`;
+      }
+      return s;
+    }
+
+    function calcLineDistanceKm(latlngs) {
+      let totalMeters = 0;
+      for (let i = 0; i < latlngs.length - 1; i++) {
+        totalMeters += latlngs[i].distanceTo(latlngs[i + 1]);
+      }
+      return totalMeters / 1000;
+    }
+
+    function formatDuration(hoursFloat) {
+      const totalMins = Math.round(hoursFloat * 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h === 0) return `約 ${m} 分鐘`;
+      return m === 0 ? `約 ${h} 小時` : `約 ${h} 小時 ${m} 分`;
+    }
+
+    function classifyPoint(lat, lng) {
+      // 庫克海峽渡輪（僅限南島 Picton 與北島 Wellington 之間海域）
+      if (lat >= -41.45 && lat <= -41.05 && lng >= 174.03 && lng <= 174.76) return 'ferry';
+      // 奧克蘭市區 ➔ 奧克蘭機場大眾運輸（精準鎖定西側 20 號公路走廊與機場，不影響東側火車鐵軌）
+      if (lat >= -37.02 && lat <= -36.84 && lng >= 174.71 && lng <= 174.825) {
+        // 排除東側鐵路走廊（Ōtāhuhu / Mount Wellington / Strand 車站線）
+        const isEasternRail =
+          (lat < -36.935 && lng > 174.815) ||
+          (lat >= -36.935 && lat < -36.895 && lng > 174.815) ||
+          (lat >= -36.895 && lat < -36.860 && lng > 174.785) ||
+          (lat >= -36.860 && lng > 174.773);
+        if (!isEasternRail) return 'transit';
+      }
+      // 北島觀光火車主幹線（Wellington ➔ Auckland Strand 全段）
+      if (lat > -41.35 && lng >= 174.70) return 'train';
+      return 'drive';
+    }
+
+    const nzLandmarks = [
+      { name: 'Christchurch', lat: -43.5321, lng: 172.6362 },
+      { name: 'Akaroa', lat: -43.8037, lng: 172.9683 },
+      { name: 'Lake Tekapo', lat: -44.0047, lng: 170.4771 },
+      { name: 'Lake Pukaki', lat: -44.1842, lng: 170.1235 },
+      { name: 'Mt. Cook', lat: -43.7340, lng: 170.0965 },
+      { name: 'Wanaka', lat: -44.7032, lng: 169.1321 },
+      { name: 'Arrowtown', lat: -44.9416, lng: 168.8358 },
+      { name: 'Queenstown', lat: -45.0312, lng: 168.6626 },
+      { name: 'Glenorchy', lat: -44.8505, lng: 168.3879 },
+      { name: 'Te Anau', lat: -45.4145, lng: 167.7180 },
+      { name: 'Milford Sound', lat: -44.6716, lng: 167.9256 },
+      { name: 'Haast', lat: -43.8814, lng: 169.0422 },
+      { name: 'Fox Glacier', lat: -43.4646, lng: 170.0177 },
+      { name: 'Franz Josef', lat: -43.3891, lng: 170.1818 },
+      { name: 'Hokitika', lat: -42.7174, lng: 170.9667 },
+      { name: 'Greymouth', lat: -42.4504, lng: 171.2108 },
+      { name: 'Punakaiki', lat: -42.1147, lng: 171.3358 },
+      { name: 'Takaka / Golden Bay', lat: -40.8508, lng: 172.8080 },
+      { name: 'Nelson', lat: -41.2706, lng: 173.2840 },
+      { name: 'Blenheim', lat: -41.5134, lng: 173.9612 },
+      { name: 'Picton', lat: -41.2924, lng: 174.0018 },
+      { name: 'Wellington', lat: -41.2865, lng: 174.7762 },
+      { name: 'Auckland', lat: -36.8485, lng: 174.7633 }
+    ];
+
+    function getNearestEnglishTown(latlng) {
+      let bestName = 'Waypoint';
+      let minDist = Infinity;
+      nzLandmarks.forEach(lm => {
+        const d = latlng.distanceTo(L.latLng(lm.lat, lm.lng));
+        if (d < minDist) {
+          minDist = d;
+          bestName = lm.name;
+        }
+      });
+      return bestName;
+    }
+
+    let allSpots = [];
+    let selectedCategory = '全部';
+    const categoryColors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4', '#14b8a6', '#f97316'];
+    const categoryColorMap = {};
+
+    function getCategoryColor(cat) {
+      if (!categoryColorMap[cat]) {
+        const idx = Object.keys(categoryColorMap).length % categoryColors.length;
+        categoryColorMap[cat] = categoryColors[idx];
+      }
+      return categoryColorMap[cat];
+    }
+
+    const cacheBuster = `?v=${Date.now()}`;
+
+    Promise.all([
+      fetch(`data/spot.geojson?v=${Date.now()}` + cacheBuster).then(r => r.json()),
+      fetch(`data/route.geojson?v=${Date.now()}` + cacheBuster).then(r => r.json()),
+      fetch(`data/jetboat_compare.geojson?v=${Date.now()}` + cacheBuster).then(r => r.json()).catch(() => null)
+    ]).then(([spotData, routeData, jetboatData]) => {
+
+      // 渲染快艇比較表格（自動相容所有常見欄位名稱並補足特色亮點）
+      renderJetboatTable(jetboatData);
+
+      // 載入景點點位 (spot.geojson)，固定掛載於最上層 spotPane
+      const categories = new Set(['全部']);
+      const stayWaypoints = [];
+
+      L.geoJSON(spotData, {
+        pointToLayer: (feature, latlng) => {
+          const props = feature.properties || {};
+          const cat = props.Category || props.category || props.分類 || '其他';
+          categories.add(cat);
+          const color = getCategoryColor(cat);
+
+          return L.circleMarker(latlng, {
+            pane: 'spotPane',
+            radius: isMobile ? 8.5 : 7.5,
+            fillColor: color,
+            color: '#ffffff',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.96
+          });
+        },
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties || {};
+          const title = props.Name || props.name || props.名稱 || '未命名地點';
+          const date = formatTwoDigitDate(props.Date || props.date || '');
+          const cat = props.Category || props.category || props.分類 || '其他';
+          const timeWindow = props.Time_Window || '';
+          const origNote = props.Original_Note || props.description || props.備註 || '';
+          const gmapUrl = props.Google_Maps_URL || props.url || '';
+
+          let cleanNote = '';
+          if (timeWindow && origNote && timeWindow !== origNote && !timeWindow.includes(origNote)) {
+            cleanNote = `${timeWindow}<br><span style="color:#64748b; font-size:12px;">${origNote}</span>`;
+          } else {
+            cleanNote = timeWindow || origNote || '';
+          }
+
+          if (!isMobile) {
+            const hoverLabel = date ? `[${date}] ${title}` : title;
+            layer.bindTooltip(hoverLabel, {
+              direction: 'top',
+              offset: [0, -8],
+              className: 'spot-tooltip'
+            });
+          }
+
+          layer.on('mouseover', function () {
+            this.setRadius(11);
+            this.setStyle({ weight: 3 });
+            this.bringToFront();
+          });
+          layer.on('mouseout', function () {
+            this.setRadius(isMobile ? 8.5 : 7.5);
+            this.setStyle({ weight: 2 });
+          });
+
+          const isShotoverJet = title.toLowerCase().includes('shotover jet');
+          const compareBtnHtml = isShotoverJet
+            ? `<button type="button" class="popup-compare-btn" onclick="openJetboatModal()">參考其他快艇方案</button>`
+            : '';
+
+          const popupHtml = `
+            <div class="popup-card">
+              <div class="popup-header">
+                ${date ? `<span class="popup-date-tag">${date}</span>` : ''}
+                <span class="popup-cat-tag">${cat}</span>
+              </div>
+              <div class="popup-title">${title}</div>
+              ${cleanNote ? `<div class="popup-note">${cleanNote}</div>` : ''}
+              ${gmapUrl ? `<a class="popup-gmap-btn" href="${gmapUrl}" target="_blank" rel="noopener noreferrer">在 Google Maps 中開啟</a>` : ''}
+              ${compareBtnHtml}
+            </div>
+          `;
+          layer.bindPopup(popupHtml, { maxWidth: 270 });
+          layer.addTo(spotGroup);
+
+          layer.on('popupopen', () => {
+            const idx = allSpots.indexOf(spotObj);
+            if (idx !== -1) highlightSpotCard(idx, true);
+            const targetZoom = Math.max(map.getZoom(), 14);
+            map.setView(layer.getLatLng(), targetZoom, { animate: true, duration: 0.55, easeLinearity: 0.25 });
+          });
+          layer.on('popupclose', () => {
+            if (activeSpotIndex === allSpots.indexOf(spotObj)) {
+              activeSpotIndex = null;
+              document.querySelectorAll('.spot-card.active').forEach(el => el.classList.remove('active'));
+            }
+          });
+
+          const spotObj = {
+            title,
+            date,
+            category: cat,
+            note: timeWindow || origNote || '',
+            latlng: layer.getLatLng(),
+            layer
+          };
+          allSpots.push(spotObj);
+
+          if (cat === '住宿' || cat.toLowerCase().includes('hotel') || cat.toLowerCase().includes('stay')) {
+            stayWaypoints.push(spotObj);
+          }
+        }
+      });
+
+      allSpots.forEach((s, idx) => { s.origIdx = idx; });
+      allSpots.sort((a, b) => {
+        const da = a.date || '99/99';
+        const db = b.date || '99/99';
+        if (da !== db) return da.localeCompare(db);
+        const ta = String(a.note || '');
+        const tb = String(b.note || '');
+        const ma = ta.match(/(\d{1,2}:\d{2})/);
+        const mb = tb.match(/(\d{1,2}:\d{2})/);
+        if (ma && mb) {
+          const padA = ma[1].padStart(5, '0');
+          const padB = mb[1].padStart(5, '0');
+          if (padA !== padB) return padA.localeCompare(padB);
+        }
+        return a.origIdx - b.origIdx;
+      });
+
+      renderCategoryPills(Array.from(categories));
+      applyFilters();
+
+      // 載入合併後的路線資料 (route.geojson)，固定掛載於較低層級 routePane，絕不遮擋景點圓點
+      const allBounds = L.latLngBounds();
+      const finalSegments = [];
+
+      const splitTargets = [
+        ...stayWaypoints.map(s => ({ latlng: s.latlng })),
+        { latlng: L.latLng(-41.2924, 174.0018) }
+      ];
+
+      (routeData.features || []).forEach(f => {
+        if (!f.geometry) return;
+        const props = f.properties || {};
+        const presetTitle = props.seg_title || '';
+        const presetDay = props.day_label || '';
+
+        const lines = f.geometry.type === 'LineString'
+          ? [f.geometry.coordinates]
+          : (f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : []);
+
+        lines.forEach(coords => {
+          const modeBlocks = [];
+          let currentBlock = null;
+          coords.forEach(([lng, lat]) => {
+            const mode = classifyPoint(lat, lng);
+            const pt = L.latLng(lat, lng);
+            allBounds.extend(pt);
+
+            if (!currentBlock) {
+              currentBlock = { mode, latlngs: [pt] };
+            } else if (currentBlock.mode === mode) {
+              currentBlock.latlngs.push(pt);
+            } else {
+              currentBlock.latlngs.push(pt);
+              modeBlocks.push(currentBlock);
+              currentBlock = { mode, latlngs: [pt] };
+            }
+          });
+          if (currentBlock && currentBlock.latlngs.length > 1) {
+            modeBlocks.push(currentBlock);
+          }
+
+          modeBlocks.forEach(block => {
+            if (presetTitle && block.mode === 'drive' && presetTitle !== 'South Island Loop (Continue)') {
+              finalSegments.push({
+                mode: 'drive',
+                latlngs: block.latlngs,
+                customTitle: presetTitle,
+                customLabel: presetDay || '南島自駕公路'
+              });
+              return;
+            }
+
+            if (block.mode !== 'drive') {
+              finalSegments.push({ mode: block.mode, latlngs: block.latlngs });
+              return;
+            }
+
+            const splitIndices = new Set([0, block.latlngs.length - 1]);
+            splitTargets.forEach(target => {
+              let bestIdx = -1;
+              let minD = 8000;
+              block.latlngs.forEach((pt, idx) => {
+                const d = pt.distanceTo(target.latlng);
+                if (d < minD) {
+                  minD = d;
+                  bestIdx = idx;
+                }
+              });
+              if (bestIdx > 5 && bestIdx < block.latlngs.length - 5) {
+                splitIndices.add(bestIdx);
+              }
+            });
+
+            const sortedIndices = Array.from(splitIndices).sort((a, b) => a - b);
+            const cleanIndices = [sortedIndices[0]];
+            for (let i = 1; i < sortedIndices.length; i++) {
+              if (sortedIndices[i] - cleanIndices[cleanIndices.length - 1] > 18 || i === sortedIndices.length - 1) {
+                cleanIndices.push(sortedIndices[i]);
+              }
+            }
+
+            for (let i = 0; i < cleanIndices.length - 1; i++) {
+              const subPts = block.latlngs.slice(cleanIndices[i], cleanIndices[i + 1] + 1);
+              if (subPts.length > 1) {
+                finalSegments.push({ mode: 'drive', latlngs: subPts });
+              }
+            }
+          });
+        });
+      });
+
+      finalSegments.forEach(seg => {
+        const distKm = calcLineDistanceKm(seg.latlngs);
+        if (distKm < 1) return;
+
+        const startPt = seg.latlngs[0];
+        const endPt = seg.latlngs[seg.latlngs.length - 1];
+        const startTown = getNearestEnglishTown(startPt);
+        const endTown = getNearestEnglishTown(endPt);
+
+        let cleanRouteTitle = seg.customTitle || (
+          startTown === endTown ? `${startTown} Local Loop` : `${startTown} ➔ ${endTown}`
+        );
+
+        let style = { pane: 'routePane', color: '#2563eb', weight: 3.8, opacity: 0.82, dashArray: '14, 6', lineCap: 'butt' };
+        let modeLabel = seg.customLabel || '南島自駕公路';
+        let estDuration = formatDuration(distKm / 68);
+
+        if (seg.mode === 'ferry') {
+          style = { pane: 'routePane', color: '#0d9488', weight: 4.5, opacity: 0.95, dashArray: '14, 6' };
+          modeLabel = '庫克海峽渡輪';
+          estDuration = '約 3 小時 30 分';
+        } else if (seg.mode === 'train') {
+          style = { pane: 'routePane', color: '#ea580c', weight: 4.5, opacity: 0.95, dashArray: '14, 6', lineCap: 'butt' };
+          modeLabel = '北島觀光火車 (Northern Explorer)';
+          estDuration = '約 10 小時 45 分';
+        } else if (seg.mode === 'transit') {
+          style = { pane: 'routePane', color: '#9333ea', weight: 4.5, opacity: 0.95, dashArray: '14, 6' };
+          modeLabel = '大眾運輸';
+          cleanRouteTitle = 'Auckland ➔ Auckland Airport';
+          estDuration = '約 35 – 45 分鐘';
+        }
+
+        const polyline = L.polyline(seg.latlngs, style).addTo(routeGroup);
+
+        const infoHtml = `
+          <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:2px;">${cleanRouteTitle}</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-bottom:5px;">行程區段：${modeLabel}</div>
+          <div style="font-size:12px; color:#ffffff; border-top:1px solid rgba(255,255,255,0.15); padding-top:4px;">
+            當日預估距離：<strong>${distKm.toFixed(1)} 公里</strong><br/>
+            當日預估車程：<strong>${estDuration}</strong>
+          </div>
+        `;
+        polyline.bindTooltip(infoHtml, { sticky: true, className: 'spot-tooltip' });
+        if (typeof L.polylineDecorator === 'function') {
+          L.polylineDecorator(polyline, {
+            patterns: [{
+              offset: '25%',
+              repeat: 120,
+              symbol: L.Symbol.arrowHead({
+                pixelSize: 9,
+                polygon: true,
+                pathOptions: {
+                  stroke: false,
+                  fillOpacity: 0.95,
+                  color: polyline.options.color || '#2563eb'
+                }
+              })
+            }]
+          }).addTo(map);
+        }
+        polyline.bindPopup(`
+          <div class="popup-card">
+            <div class="popup-header">
+              <span class="popup-cat-tag">${modeLabel}</span>
+            </div>
+            <div class="popup-title">${cleanRouteTitle}</div>
+            <div class="popup-note">
+              當日預估距離：<strong>${distKm.toFixed(1)} 公里</strong><br/>
+              當日預估車程：<strong>${estDuration}</strong>
+            </div>
+          </div>
+        `);
+
+        // 懸浮路線時僅加粗線條，不呼叫 bringToFront()，確保景點圓點永遠在最上層
+        polyline.on('mouseover', function () {
+          this.setStyle({ weight: 7.0, opacity: 1 });
+        });
+        polyline.on('mouseout', function () {
+          this.setStyle(style);
+        });
+      });
+
+      if (allBounds.isValid()) {
+        map.fitBounds(allBounds, { padding: [40, 40] });
+      }
+    });
+
+    function openJetboatModal() {
+      document.getElementById('jetboatModal').classList.add('open');
+    }
+
+    function closeJetboatModal() {
+      document.getElementById('jetboatModal').classList.remove('open');
+    }
+
+    function flyToJetboat(lng, lat) {
+      closeJetboatModal();
+      map.flyTo([lat, lng], 14, { duration: 1.2 });
+    }
+
+    function renderJetboatTable(geoData) {
+      const container = document.getElementById('jetboatContainer');
+      const features = (geoData && geoData.features) ? geoData.features : [];
+
+      if (features.length === 0) {
+        container.innerHTML = `<div style="color:#64748b; font-size:12px;">尚未載入快艇比較資料 (data/jetboat_compare.geojson)</div>`;
+        return;
+      }
+
+      const usedKeys = new Set(['Name', 'name', '公司', 'Location', 'location', '地點', 'Duration', 'duration', '時間', 'Price', 'price', '價格', 'Lat', 'Lng', 'lat', 'lng', 'Google_Maps_URL', 'url']);
+
+      const rowsHtml = features.map(f => {
+        const p = f.properties || {};
+        const coords = (f.geometry && f.geometry.coordinates) ? f.geometry.coordinates : [168.6626, -45.0312];
+        const name = p.Name || p.name || p.公司 || '噴射快艇';
+        const loc = p.Location || p.location || p.地點 || '';
+        const duration = p.Duration || p.duration || p.時間 || '';
+        const price = p.Price || p.price || p.價格 || '';
+
+        // 優先讀取常見特色欄位，若均為空則自動提取其餘未被前兩欄使用的屬性文字
+        let highlight = p.Highlight || p.highlight || p.Highlights || p.highlights ||
+                        p.Feature || p.feature || p.Features || p.features ||
+                        p.Specialty || p.specialty || p.Pros || p.pros ||
+                        p.特色 || p.特色亮點 || p.亮點 || p.簡介 || p.description || p.Note || p.note || '';
+
+        if (!highlight) {
+          const extraParts = Object.entries(p)
+            .filter(([k, v]) => !usedKeys.has(k) && v !== null && v !== undefined && String(v).trim() !== '')
+            .map(([k, v]) => `${v}`);
+          highlight = extraParts.join('；');
+        }
+
+        return `
+          <tr style="cursor:pointer;" onclick="flyToJetboat(${coords[0]}, ${coords[1]})">
+            <td style="width:34%;"><strong>${name}</strong>${loc ? `<br><span style="color:#0f766e; font-size:11px;">${loc}</span>` : ''}</td>
+            <td style="width:26%;">${duration}${price ? `<br><span style="color:#0369a1; font-weight:600;">${price}</span>` : ''}</td>
+            <td style="width:40%;">${highlight || '<span style="color:#94a3b8;">待補充</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>項目／地點</th>
+              <th>時間／費用</th>
+              <th>特色亮點</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function renderCategoryPills(categories) {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = categories.map(cat => `
+        <button class="pill ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === cat);
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById('searchInput').value.toLowerCase();
+      const container = document.getElementById('spotListContainer');
+
+      const filtered = allSpots.filter(item => {
+        const matchCat = selectedCategory === '全部' || item.category === selectedCategory;
+        const matchKey = item.title.toLowerCase().includes(keyword) ||
+                         String(item.note).toLowerCase().includes(keyword) ||
+                         String(item.date).toLowerCase().includes(keyword);
+        const isVisible = matchCat && matchKey;
+
+        if (isVisible) {
+          if (!spotGroup.hasLayer(item.layer)) spotGroup.addLayer(item.layer);
+        } else {
+          if (spotGroup.hasLayer(item.layer)) spotGroup.removeLayer(item.layer);
+        }
+        return isVisible;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:13px; padding:20px;">找不到符合條件的景點</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const realIdx = allSpots.indexOf(item);
+        const isActive = (realIdx === activeSpotIndex) ? ' active' : '';
+        return `
+        <div class="spot-card${isActive}" data-spot-idx="${realIdx}" onclick="flyToSpot(${realIdx})">
+          <div class="spot-card-header">
+            <div class="spot-title">
+              ${item.date ? `<span class="spot-date">${item.date}</span>` : ''}${item.title}
+            </div>
+            <span class="spot-badge" style="color:${getCategoryColor(item.category)}; border:1px solid ${getCategoryColor(item.category)}33;">
+              ${item.category}
+            </span>
+          </div>
+          ${item.note ? `<div class="spot-note">${item.note}</div>` : ''}
+        </div>
+      `;
+      }).join('');
+    }
+
+    let activeSpotIndex = null;
+
+    function highlightSpotCard(index, shouldScroll = false) {
+      activeSpotIndex = index;
+      document.querySelectorAll('.spot-card.active').forEach(el => el.classList.remove('active'));
+      const targetCard = document.querySelector(`.spot-card[data-spot-idx="${index}"]`);
+      if (targetCard) {
+        targetCard.classList.add('active');
+        if (shouldScroll) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function flyToSpot(index) {
+      const item = allSpots[index];
+      if (!item) return;
+      highlightSpotCard(index, false);
+      map.flyTo(item.latlng, 14, { duration: 1.2 });
+      setTimeout(() => { item.layer.openPopup(); }, 600);
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const btn = document.getElementById('toggleBtn');
+      sb.classList.toggle('collapsed');
+      btn.textContent = sb.classList.contains('collapsed') ? '展開面板' : '收合面板';
+    }
+  
+    </script>
+</body>
+</html>

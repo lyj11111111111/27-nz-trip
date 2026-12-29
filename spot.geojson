@@ -1,0 +1,1468 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Taco's Land",
+        "Date": "01/14",
+        "Category": "餐廳、食物",
+        "Lat": -45.032421,
+        "Lng": 168.567492,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Taco's+Land/data=!4m2!3m1!1s0xa9d51d2f83ef358b:0x2334f9164d184de6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.567492,
+          -45.032421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Coffee Jo Good",
+        "Date": "01/14",
+        "Category": "咖啡廳",
+        "Lat": -45.032421,
+        "Lng": 168.567492,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Coffee+Jo+Good/data=!4m2!3m1!1s0xa9d51df409de0c97:0x834acb1ef2c37725"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.567492,
+          -45.032421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Shotover Jet Queenstown",
+        "Date": "01/14",
+        "Category": "體驗活動",
+        "Lat": -44.9870803,
+        "Lng": 168.67133118,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Shotover+Jet+Queenstown/data=!4m2!3m1!1s0xa9d51da5c315ee4d:0xe0e19cbacbe76194"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.67133118,
+          -44.9870803
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Coastal Cowhides",
+        "Date": "01/14",
+        "Category": "紀念品、伴手禮、購物",
+        "Lat": -44.6960165,
+        "Lng": 169.1361853,
+        "Original_Note": "牛皮包",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Coastal+Cowhides/data=!4m2!3m1!1s0xa9d54f2ad38363ed:0x497d35136d72a842"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.1361853,
+          -44.6960165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Monkey Creek",
+        "Date": "01/13",
+        "Category": "拍照、景點",
+        "Lat": -44.788521,
+        "Lng": 168.006345,
+        "Original_Note": "前往 Milford Sound 沿途",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Monkey+Creek/data=!4m2!3m1!1s0xa9d5c5e748a64a23:0x1f18183984ed03b8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.006345,
+          -44.788521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Hokitika Gorge",
+        "Date": "01/17",
+        "Category": "登山步道",
+        "Lat": -42.956412,
+        "Lng": 171.019534,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Hokitika+Gorge/data=!4m2!3m1!1s0x6d2edae9bac11957:0x18ee64bc2c08e880"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.019534,
+          -42.956412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Wolf Coffee Roasters",
+        "Date": "01/14",
+        "Category": "咖啡廳",
+        "Lat": -44.936262,
+        "Lng": 168.8323611,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Wolf+Coffee+Roasters/data=!4m2!3m1!1s0x6bcb4b69b031bd1b:0x76c82e7ab8b83ec3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8323611,
+          -44.936262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Hokitika Beach Sign",
+        "Date": "01/17",
+        "Category": "拍照、景點",
+        "Lat": -42.717845,
+        "Lng": 170.958912,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Hokitika+Beach+Sign/data=!4m2!3m1!1s0x6d2f2f146b3b5bf9:0xa66a9f3f82c8de78"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.958912,
+          -42.717845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Cromwell Heritage Precinct",
+        "Date": "01/15",
+        "Category": "隨便逛逛",
+        "Lat": -45.0491518,
+        "Lng": 169.2064015,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Cromwell+Heritage+Precinct/data=!4m2!3m1!1s0xa82ad4e3012b8afb:0xa39f74d597abd3b4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.2064015,
+          -45.0491518
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Kea Point",
+        "Date": "01/11",
+        "Category": "拍照、景點",
+        "Lat": -43.726543,
+        "Lng": 170.091234,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Kea+Point/data=!4m2!3m1!1s0x6d2a4b2457f0e759:0xe26f562fbb0049ce"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.091234,
+          -43.726543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Lindis Pass Viewpoint",
+        "Date": "01/15",
+        "Category": "拍照、景點",
+        "Lat": -44.588912,
+        "Lng": 169.64321,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Lindis+Pass+Viewpoint/data=!4m2!3m1!1s0xa82aa146df4736a5:0x5c1007f3174e73a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.64321,
+          -44.588912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Remarkable Gifts",
+        "Date": "01/14",
+        "Category": "紀念品、伴手禮、購物",
+        "Lat": -45.0318684,
+        "Lng": 168.6621008,
+        "Original_Note": "可愛伴手禮",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Remarkable+Gifts/data=!4m2!3m1!1s0xa9d51d4e884ee349:0x1c915e715933a7ce"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.6621008,
+          -45.0318684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Jubilee Park",
+        "Date": "01/14",
+        "Category": "隨便逛逛",
+        "Lat": -45.036277,
+        "Lng": 168.671545,
+        "Original_Note": "好漂亮我要去散步",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Jubilee+Park/data=!4m2!3m1!1s0xa9d51d89f6699819:0x262ae6291d865c7e"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.671545,
+          -45.036277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "New Regent Street Precinct",
+        "Date": "01/08",
+        "Category": "隨便逛逛",
+        "Lat": -43.5292097,
+        "Lng": 172.6387052,
+        "Original_Note": "第一天可以去逛逛",
+        "Google_Maps_URL": "https://www.google.com/maps/place/New+Regent+Street+Precinct/data=!4m2!3m1!1s0x6d318a24bc4e87a5:0xf4bbd82f4a706f1b"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.6387052,
+          -43.5292097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Sheffield Pies - Sheffield store",
+        "Date": "01/17",
+        "Category": "餐廳、食物",
+        "Lat": -43.388765,
+        "Lng": 172.021345,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Sheffield+Pies+-+Sheffield+store/data=!4m2!3m1!1s0x6d2e0f9842621a23:0x671cfc12402b31b1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.021345,
+          -43.388765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Wānaka Lavender Farm",
+        "Date": "01/16",
+        "Category": "體驗活動",
+        "Lat": -44.702345,
+        "Lng": 169.176543,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/W%C4%81naka+Lavender+Farm/data=!4m2!3m1!1s0xa9d54ec831f9f6bd:0x7f54350d3a9ec876"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.176543,
+          -44.702345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Dog Kennel Corner",
+        "Date": "01/10",
+        "Category": "拍照、景點",
+        "Lat": -44.0961,
+        "Lng": 170.56628,
+        "Original_Note": "旁邊有個毛利建築可以拍銀河",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Dog+Kennel+Corner/data=!4m2!3m1!1s0x6d2b7138358e4275:0x7a16c6354185fefe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.56628,
+          -44.0961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Fergbaker",
+        "Date": "01/14",
+        "Category": "餐廳、食物",
+        "Lat": -45.031654,
+        "Lng": 168.659123,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Fergbaker/data=!4m2!3m1!1s0xa9d51d816593373b:0x9b9e466bd8f04834"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.659123,
+          -45.031654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Northern Explorer: Wellington",
+        "Date": "01/22",
+        "Category": "交通",
+        "Lat": -41.279123,
+        "Lng": 174.780234,
+        "Original_Note": "威靈頓火車站出發",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Northern+Explorer:+Wellington/data=!4m2!3m1!1s0x6d38afad499afdd5:0xa47deae780a1eeaf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.780234,
+          -41.279123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Kohan Restaurant",
+        "Date": "01/10",
+        "Category": "餐廳、食物",
+        "Lat": -44.004123,
+        "Lng": 170.478567,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Kohan+Restaurant/data=!4m2!3m1!1s0x6d2b755fcea4b44b:0x68f005e922f73c79"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.478567,
+          -44.004123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Peter's Lookout",
+        "Date": "01/11",
+        "Category": "拍照、景點",
+        "Lat": -44.128765,
+        "Lng": 170.154321,
+        "Original_Note": "希望有機會拍到藍調時刻",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Peter's+Lookout/data=!4m2!3m1!1s0x6d2b02f917b7b285:0x232eb35641a7d822"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.154321,
+          -44.128765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Deer Park Heights Queenstown",
+        "Date": "01/14",
+        "Category": "拍照、景點",
+        "Lat": -45.039876,
+        "Lng": 168.723456,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Deer+Park+Heights+Queenstown/data=!4m2!3m1!1s0xa9d51d1f1ebed29f:0x55f878d684de7304"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.723456,
+          -45.039876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Wānaka Willow Tree",
+        "Date": "01/15",
+        "Category": "拍照、景點",
+        "Lat": -44.699123,
+        "Lng": 169.117654,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/W%C4%81naka+Willow+Tree/data=!4m2!3m1!1s0xa9d545f8be1fcb13:0x394008aedefe80b4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.117654,
+          -44.699123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Mt John walk way",
+        "Date": "01/10",
+        "Category": "登山步道",
+        "Lat": -43.985432,
+        "Lng": 170.465123,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Mt+John+walk+way/data=!4m2!3m1!1s0x6d2b9ffc0874b7e5:0xadbad02499dd527d"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.465123,
+          -43.985432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "C4 Coffee Co.",
+        "Date": "01/09",
+        "Category": "咖啡廳",
+        "Lat": -43.5337644,
+        "Lng": 172.650228,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/C4+Coffee+Co./data=!4m2!3m1!1s0x6d318a1f5c10bd4d:0xc661da76955a2eb1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.650228,
+          -43.5337644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Fairlie Bakehouse",
+        "Date": "01/10",
+        "Category": "餐廳、食物",
+        "Lat": -44.099876,
+        "Lng": 170.829123,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Fairlie+Bakehouse/data=!4m2!3m1!1s0x6d2c81f258ad727d:0x16b2fdfae26f2176"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.829123,
+          -44.099876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "The Arts Centre Te Matatiki Toi Ora",
+        "Date": "01/09",
+        "Category": "拍照、景點",
+        "Lat": -43.531543,
+        "Lng": 172.628123,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/The+Arts+Centre+Te+Matatiki+Toi+Ora/data=!4m2!3m1!1s0x6d318a3f0b6c5511:0x5aa7b6bd9fe574f6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.628123,
+          -43.531543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Cardboard Cathedral",
+        "Date": "01/09",
+        "Category": "拍照、景點",
+        "Lat": -43.532612,
+        "Lng": 172.642845,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Cardboard+Cathedral/data=!4m2!3m1!1s0x6d318a217b80f54d:0x9b87cc579ae573e"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.642845,
+          -43.532612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Rippon",
+        "Date": "01/15",
+        "Category": "體驗活動",
+        "Lat": -44.69549362,
+        "Lng": 169.105501618,
+        "Original_Note": "免費品嚐五款酒",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Rippon/data=!4m2!3m1!1s0xa9d545e6d8be3bf1:0xcc2f85b15ef82ebb"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.105501618,
+          -44.69549362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Kai Kikokiko - Slow cooked meats",
+        "Date": "01/13",
+        "Category": "餐廳、食物",
+        "Lat": -45.414876,
+        "Lng": 167.717654,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Kai+Kikokiko+-+Slow+cooked+meats/data=!4m2!3m1!1s0xa9d54f532bd79605:0xcd9a961e834c323a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          167.717654,
+          -45.414876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Chiwahwah Mexican Cantina Bar",
+        "Date": "01/08",
+        "Category": "餐廳、食物",
+        "Lat": -43.528512,
+        "Lng": 172.636845,
+        "Original_Note": "也許第一天晚餐可以吃",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Chiwahwah+Mexican+Cantina+Bar/data=!4m2!3m1!1s0x6d318bf2151dea85:0xe858cf9ec759d2de"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.636845,
+          -43.528512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "The Tasting Room",
+        "Date": "01/08",
+        "Category": "餐廳、食物",
+        "Lat": -43.529876,
+        "Lng": 172.635432,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/The+Tasting+Room/data=!4m2!3m1!1s0x6d38afdaadaf62fd:0xce2056840ecaad9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.635432,
+          -43.529876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "DF Souvenirs",
+        "Date": "01/14",
+        "Category": "紀念品、伴手禮、購物",
+        "Lat": -45.0322066,
+        "Lng": 168.6608661,
+        "Original_Note": "紀念品買買（據說是最便宜）",
+        "Google_Maps_URL": "https://www.google.com/maps/place/DF+Souvenirs/data=!4m2!3m1!1s0xa82ad4c3edaa754d:0x5da7a94a1f739c99"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.6608661,
+          -45.0322066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "PAK'nSAVE Rolleston",
+        "Date": "01/10",
+        "Category": "物資補給",
+        "Lat": -43.5965865,
+        "Lng": 172.3965446,
+        "Original_Note": "南島最大喔",
+        "Google_Maps_URL": "https://www.google.com/maps/place/PAK'nSAVE+Rolleston/data=!4m2!3m1!1s0x6d321d00080335d7:0xd74e2995c1644da4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.3965446,
+          -43.5965865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Lake Tekapo Lupin Field",
+        "Date": "01/10",
+        "Category": "拍照、景點",
+        "Lat": -44.006543,
+        "Lng": 170.481234,
+        "Original_Note": "拍拍魯冰花",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Lake+Tekapo+Lupin+Field/data=!4m2!3m1!1s0x6d2b759a22648481:0x50ab00591851dc4f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.481234,
+          -44.006543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Duck Island Ice Cream",
+        "Date": "01/22",
+        "Category": "餐廳、食物",
+        "Lat": -36.857654,
+        "Lng": 174.745123,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Duck+Island+Ice+Cream/data=!4m2!3m1!1s0x6d0d475e1c785ccd:0x58949314421e79df"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.745123,
+          -36.857654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Tasman Glacier View",
+        "Date": "01/11",
+        "Category": "拍照、景點",
+        "Lat": -43.698765,
+        "Lng": 170.165432,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Tasman+Glacier+View/data=!4m2!3m1!1s0x6d2bb5c12c11ebab:0x640ef9659a94fde7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.165432,
+          -43.698765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Lake Tekapo Post Centre",
+        "Date": "01/10",
+        "Category": "紀念品、伴手禮、購物",
+        "Lat": -44.0043375,
+        "Lng": 170.4771444,
+        "Original_Note": "奇異鳥杯杯",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Lake+Tekapo+Post+Centre/data=!4m2!3m1!1s0x6d2b755e2a83ecb1:0x7ceb26e15ace315d"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.4771444,
+          -44.0043375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Wānaka Sequoia",
+        "Date": "01/15",
+        "Category": "拍照、景點",
+        "Lat": -44.698765,
+        "Lng": 169.123456,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/W%C4%81naka+Sequoia/data=!4m2!3m1!1s0xa9d54578fd8fff57:0x136d4cfd2f139b5d"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.123456,
+          -44.698765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "La Quinta by Wyndham Parnell Auckland",
+        "Date": "01/22",
+        "Category": "住宿",
+        "Lat": -36.8503195,
+        "Lng": 174.7774327,
+        "Original_Note": "01/22-01/23住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/La+Quinta+by+Wyndham+Parnell+Auckland/data=!4m2!3m1!1s0x6d0d49a13cc13035:0x1d4b76c4daa9700b"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.7774327,
+          -36.8503195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Auckland Strand",
+        "Date": "01/22",
+        "Category": "交通",
+        "Lat": -36.848601,
+        "Lng": 174.778931,
+        "Original_Note": "奧克蘭火車站",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Auckland+Strand/data=!4m2!3m1!1s0x6d0d4805c67e2bad:0xb66c00bc634ee4dd"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.778931,
+          -36.848601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Real Guns New Zealand",
+        "Date": "01/09",
+        "Category": "體驗活動",
+        "Lat": -44.7864359,
+        "Lng": 169.0925977,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Real+Guns+New+Zealand/data=!4m2!3m1!1s0xa9d5395abd2dd45b:0x7ffa8f7051d4818a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.0925977,
+          -44.7864359
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Patagonia Chocolates - Ice Creamery & Chocolaterie",
+        "Date": "01/14",
+        "Category": "餐廳、食物",
+        "Lat": -45.032345,
+        "Lng": 168.659456,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Patagonia+Chocolates+-+Ice+Creamery+%26+Chocolaterie/data=!4m2!3m1!1s0xa9d51d81390b05d3:0x84c5d42660732f79"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.659456,
+          -45.032345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Bluebridge Cook Strait Ferries - Wellington",
+        "Date": "01/21",
+        "Category": "交通",
+        "Lat": -41.2801787,
+        "Lng": 174.7812704,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Bluebridge+Cook+Strait+Ferries+-+Wellington/data=!4m2!3m1!1s0x6d38ae2dba7e902d:0x461a132525308eaf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.7812704,
+          -41.2801787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Te Anau Holiday Home",
+        "Date": "01/12",
+        "Category": "住宿",
+        "Lat": -45.4135997,
+        "Lng": 167.7144696,
+        "Original_Note": "01/12-01/14 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Te+Anau+Holiday+Home/data=!4m2!3m1!1s0xa9d40f00433729a7:0x3a9ee28fb596282b"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          167.7144696,
+          -45.4135997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "365 Madras Street",
+        "Date": "01/08",
+        "Category": "住宿",
+        "Lat": -43.523277,
+        "Lng": 172.642058,
+        "Original_Note": "01/08-01/10 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/365+Madras+Street/data=!4m2!3m1!1s0x6d318a2f273e9bf5:0xd9fb6eb656ddf1f1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.642058,
+          -43.523277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Jade Court Motel",
+        "Date": "01/18",
+        "Category": "住宿",
+        "Lat": -42.716071,
+        "Lng": 170.967385,
+        "Original_Note": "01/18-01/19 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Jade+Court+Motel/data=!4m2!3m1!1s0x6d2f2f6c82c7651f:0x4a9917c3bef7826"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.967385,
+          -42.716071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Luxe Suites & Apartments",
+        "Date": "01/14",
+        "Category": "住宿",
+        "Lat": -45.0293626,
+        "Lng": 168.6621911,
+        "Original_Note": "01/14-01/15 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Luxe+Suites+%26+Apartments/data=!4m2!3m1!1s0xa9d51d361a609207:0xd14ebf4a60377771"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.6621911,
+          -45.0293626
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Tahuna Beach Holiday Park",
+        "Date": "01/20",
+        "Category": "住宿",
+        "Lat": -41.284302,
+        "Lng": 173.239806,
+        "Original_Note": "01/20-01/21 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Tahuna+Beach+Holiday+Park/data=!4m2!3m1!1s0x6d3b9329d50877fb:0xea6195d8d5207d83"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          173.239806,
+          -41.284302
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Haka House Hostel Aoraki Mt Cook",
+        "Date": "01/11",
+        "Category": "住宿",
+        "Lat": -43.7375983,
+        "Lng": 170.100758,
+        "Original_Note": "01/11-01/12 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Haka+House+Hostel+Aoraki+Mt+Cook/data=!4m2!3m1!1s0x6d2bb4ac86ddfa27:0x5b708bbcefdb2ee6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.100758,
+          -43.7375983
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Waitapu Springs B&B",
+        "Date": "01/19",
+        "Category": "住宿",
+        "Lat": -40.84542316,
+        "Lng": 172.80526475,
+        "Original_Note": "01/19-01/20 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Waitapu+Springs+B%26B/data=!4m2!3m1!1s0x6d3c8edb533d1ac9:0x6a3ec918b4c97550"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.80526475,
+          -40.84542316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Tasman Holiday Parks - Wanaka",
+        "Date": "01/15",
+        "Category": "住宿",
+        "Lat": -44.751441,
+        "Lng": 169.109592,
+        "Original_Note": "01/15-01/17住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Tasman+Holiday+Parks+-+Wanaka/data=!4m2!3m1!1s0xa9d5460715e402ef:0x75ef7f9767e069fc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.109592,
+          -44.751441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Ivory Towers",
+        "Date": "01/17",
+        "Category": "住宿",
+        "Lat": -43.4660422,
+        "Lng": 170.018361,
+        "Original_Note": "01/17-01/18 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Ivory+Towers/data=!4m2!3m1!1s0x6d2a2c2dbccceab9:0x9884d85eada7594e"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.018361,
+          -43.4660422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Gilmer Apartment Hotel Wellington",
+        "Date": "01/21",
+        "Category": "住宿",
+        "Lat": -41.286543,
+        "Lng": 174.774321,
+        "Original_Note": "01/21-01/22 住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Gilmer+Apartment+Hotel+Wellington/data=!4m2!3m1!1s0x6d38afd59f93a4d1:0xa7f9fb162ce9afe7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.774321,
+          -41.286543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Lakes Edge Lodge",
+        "Date": "01/10",
+        "Category": "住宿",
+        "Lat": -43.994985,
+        "Lng": 170.4627547,
+        "Original_Note": "01/10-01/11住宿",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Lakes+Edge+Lodge/data=!4m2!3m1!1s0x6d2b9f53c06df35b:0x78a8582050df428e"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.4627547,
+          -43.994985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Shamarra Alpacas",
+        "Date": "01/09",
+        "Category": "體驗活動",
+        "Lat": -43.79107,
+        "Lng": 172.91129,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Shamarra+Alpacas/data=!4m2!3m1!1s0x6d33ccb339e0ebc3:0xf7dbb176f5228b20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.91129,
+          -43.79107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "The Akaroa Fish & Chip Shop",
+        "Date": "01/09",
+        "Category": "餐廳、食物",
+        "Lat": -43.806543,
+        "Lng": 172.96789,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/The+Akaroa+Fish+%26+Chip+Shop/data=!4m2!3m1!1s0x6d33cb8f2ddb1ff3:0x2e6af579097553c8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.96789,
+          -43.806543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Hooker Valley track",
+        "Date": "01/11",
+        "Category": "登山步道",
+        "Lat": -43.719876,
+        "Lng": 170.092345,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Hooker+Valley+track/data=!4m2!3m1!1s0x6d2a4b341d69d4dd:0x63bc845abb08c829"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.092345,
+          -43.719876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Orana Wildlife Park",
+        "Date": "01/09",
+        "Category": "體驗活動",
+        "Lat": -43.468512,
+        "Lng": 172.463534,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Orana+Wildlife+Park/data=!4m2!3m1!1s0x6d31f40a1effb629:0x454b891472b7a04e"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.463534,
+          -43.468512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Punatahu Visitor Center",
+        "Date": "01/11",
+        "Category": "拍照、景點",
+        "Lat": -43.73321,
+        "Lng": 170.096543,
+        "Original_Note": "庫克山遊客中心",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Punatahu+Visitor+Center/data=!4m2!3m1!1s0x6d2b1d513ab119ab:0x8a3b793507199d2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.096543,
+          -43.73321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "The Church of the Good Shepherd",
+        "Date": "01/10",
+        "Category": "拍照、景點",
+        "Lat": -44.003456,
+        "Lng": 170.482345,
+        "Original_Note": "好牧羊人教堂",
+        "Google_Maps_URL": "https://www.google.com/maps/place/The+Church+of+the+Good+Shepherd/data=!4m2!3m1!1s0x6d2b7561f47ae97d:0xf88a32d746ffcc02"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.482345,
+          -44.003456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Milford Sound Visitor Terminal",
+        "Date": "01/13",
+        "Category": "體驗活動",
+        "Lat": -44.671623,
+        "Lng": 167.925612,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Milford+Sound+Visitor+Terminal/data=!4m2!3m1!1s0xa9d5dd0026cac687:0xaa0f08990218429a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          167.925612,
+          -44.671623
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Mirror Lakes",
+        "Date": "01/13",
+        "Category": "拍照、景點",
+        "Lat": -45.028912,
+        "Lng": 168.009434,
+        "Original_Note": "鏡湖倒影",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Mirror+Lakes/data=!4m2!3m1!1s0xa9d435ec1a9b70ad:0x4dbf1709dc0a4e2b"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.009434,
+          -45.028912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Fergburger",
+        "Date": "01/14",
+        "Category": "餐廳、食物",
+        "Lat": -45.031712,
+        "Lng": 168.659189,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Fergburger/data=!4m2!3m1!1s0xa9d51d816584555d:0x178a1ab4a5dea81f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.659189,
+          -45.031712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "High Country Salmon",
+        "Date": "01/11",
+        "Category": "餐廳、食物",
+        "Lat": -44.273456,
+        "Lng": 170.098765,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/High+Country+Salmon/data=!4m2!3m1!1s0x6d2adf93b2460ddd:0x41e35fecbe705d5f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.098765,
+          -44.273456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "The Stoaker Room Cromwell",
+        "Date": "01/15",
+        "Category": "餐廳、食物",
+        "Lat": -45.041234,
+        "Lng": 169.198765,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/The+Stoaker+Room+Cromwell/data=!4m2!3m1!1s0xa82ad57c7613b807:0xbeb0a9ad9a991242"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.198765,
+          -45.041234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Onsen Hot Pools & Day Spa",
+        "Date": "01/14",
+        "Category": "體驗活動",
+        "Lat": -44.981196,
+        "Lng": 168.6862557,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Onsen+Hot+Pools+%26+Day+Spa/data=!4m2!3m1!1s0xa9d51d841b786cb1:0x92f74116cca07c7a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.6862557,
+          -44.981196
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Buckingham Street",
+        "Date": "01/14",
+        "Category": "隨便逛逛",
+        "Lat": -44.9385024,
+        "Lng": 168.8319584,
+        "Original_Note": "箭鎮主街",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Buckingham+Street/data=!4m2!3m1!1s0xa9d5187e4bc42879:0x741f43162221ac0f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8319584,
+          -44.9385024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Roys Peak Track",
+        "Date": "01/16",
+        "Category": "登山步道",
+        "Lat": -44.691723,
+        "Lng": 169.085845,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Roys+Peak+Track/data=!4m2!3m1!1s0xa9d5443882d8911d:0x1c4e4d3a0bde219f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.085845,
+          -44.691723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Firebird",
+        "Date": "01/14",
+        "Category": "餐廳、食物",
+        "Lat": -45.031545,
+        "Lng": 168.660612,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Firebird/data=!4m2!3m1!1s0xa9d54f1a13641f03:0xf3378f4a406e348"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.660612,
+          -45.031545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Thunder Creek Falls",
+        "Date": "01/16",
+        "Category": "拍照、景點",
+        "Lat": -44.036543,
+        "Lng": 169.368765,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Thunder+Creek+Falls/data=!4m2!3m1!1s0x6cd57d000ab0d6d3:0xb89f10d37050397f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.368765,
+          -44.036543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Lake Matheson Walk",
+        "Date": "01/17",
+        "Category": "登山步道",
+        "Lat": -43.441234,
+        "Lng": 169.968765,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Lake+Matheson+Walk/data=!4m2!3m1!1s0x6d2a2ee0cce47e63:0xadbdf46d95b4ca6d"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.968765,
+          -43.441234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Pancake Rocks and Blowholes Track",
+        "Date": "01/18",
+        "Category": "登山步道",
+        "Lat": -42.114723,
+        "Lng": 171.326543,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Pancake+Rocks+and+Blowholes+Track/data=!4m2!3m1!1s0x6d258fa0512ada4d:0x183246ef6cc3e894"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.326543,
+          -42.114723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Fat Pipi Pizza",
+        "Date": "01/17",
+        "Category": "餐廳、食物",
+        "Lat": -42.716543,
+        "Lng": 170.961234,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Fat+Pipi+Pizza/data=!4m2!3m1!1s0x6d2f2f1443b3a779:0x4ec39eb29f7c0e51"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.961234,
+          -42.716543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Wharariki Beach",
+        "Date": "01/19",
+        "Category": "拍照、景點",
+        "Lat": -40.503456,
+        "Lng": 172.676543,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Wharariki+Beach/data=!4m2!3m1!1s0x6d3ce45c6ddbd56f:0x4c8645203c054b39"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.676543,
+          -40.503456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "Picton Interislander Vehicle Check-In",
+        "Date": "01/21",
+        "Category": "交通",
+        "Lat": -41.288813,
+        "Lng": 174.001192,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/Picton+Interislander+Vehicle+Check-In/data=!4m2!3m1!1s0x6d3939e2e867129f:0x7c19b6e2cdc112b5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.001192,
+          -41.288813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Name": "The Hermitage Hotel",
+        "Date": "01/11",
+        "Category": "拍照、景點",
+        "Lat": -43.73389,
+        "Lng": 170.094567,
+        "Original_Note": "",
+        "Google_Maps_URL": "https://www.google.com/maps/place/The+Hermitage+Hotel/data=!4m2!3m1!1s0x6d2a4b52b463c983:0x30514cbe4a2c1858"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.094567,
+          -43.73389
+        ]
+      }
+    }
+  ]
+}
