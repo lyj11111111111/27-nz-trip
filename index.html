@@ -332,7 +332,7 @@
       /* 手機版：面板收合後，圖例重新顯示並貼在右下角（深綠標題列上方） */
       body.sidebar-collapsed .leaflet-bottom.leaflet-right {
         display: block;
-        bottom: 92px;
+        bottom: 120px;
         right: 8px;
       }
     }
@@ -891,8 +891,9 @@
             當日預估車程：<strong>${estDuration}</strong>
           </div>
         `;
-        polyline.bindTooltip(infoHtml, { sticky: true, className: 'spot-tooltip' });
-        if (typeof L.polylineDecorator === 'function') {
+if (!isMobile) {
+  polyline.bindTooltip(infoHtml, { sticky: true, className: 'spot-tooltip' });
+}        if (typeof L.polylineDecorator === 'function') {
           L.polylineDecorator(polyline, {
             patterns: [{
               offset: '25%',
