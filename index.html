@@ -329,9 +329,12 @@
         bottom: calc(46vh + 8px);
         transition: bottom 0.3s ease;
       }
+      /* 面板收合時，圖例自動貼回右下角（底部標題列上方） */
+      body.sidebar-collapsed .leaflet-bottom.leaflet-right {
+        bottom: 62px;
+      }
     }
-  
-    
+
     /* === 景點卡片：無陰影純框線版（游標懸浮 Hover vs 點擊選中 Active） === */
     .spot-card {
       box-shadow: none !important;
@@ -340,14 +343,12 @@
                   border-color 0.16s ease !important;
       position: relative;
     }
-    /* 1. 游標懸浮 (Hover)：無陰影 + 純白底 + 深灰外框 + 微幅上移 */
     .spot-card:hover:not(.active) {
       background-color: #ffffff !important;
       border: 1.5px solid #334155 !important;
       box-shadow: none !important;
       transform: translateY(-2px) !important;
     }
-    /* 2. 點擊選中 (Active)：無陰影 + 純白底 + 左側 7px 深綠粗框 + 略微上移 */
     .spot-card.active {
       background: #ffffff !important;
       border: 2px solid #0f766e !important;
@@ -360,7 +361,6 @@
       color: #0f766e !important;
     }
 
-  
     /* === 搜尋框與分類篩選列置頂 (Sticky，無縫緊貼分頁列) === */
     #tab-spots {
       padding-top: 0 !important;
@@ -377,15 +377,7 @@
     .sticky-filter-bar .filter-pills {
       margin-bottom: 0 !important;
     }
-
-  
-    
-
-  
-    
-
   </style>
-  <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
 </head>
 <body>
 
@@ -403,7 +395,7 @@
     <div id="tab-spots" class="tab-content active">
       <div class="sticky-filter-bar">
         <input type="text" id="searchInput" class="search-box" placeholder="搜尋日期 (如 01/10)、景點或備註..." oninput="applyFilters()" />
-      <div class="filter-pills" id="categoryPills"></div>
+        <div class="filter-pills" id="categoryPills"></div>
       </div>
       <div id="spotListContainer"></div>
     </div>
@@ -465,8 +457,8 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
   <script>
     const googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
       maxZoom: 20,
@@ -521,6 +513,23 @@
     };
     legend.addTo(map);
 
+    // 計算「露出來的地圖」正中心，扣除展開的面板
+    function getOffsetCenter(latlng, zoom) {
+      const sb = document.getElementById('sidebar');
+      const isCollapsed = sb && sb.classList.contains('collapsed');
+      const targetPt = map.project(latlng, zoom);
+
+      if (window.innerWidth <= 768) {
+        // 手機版：面板展開時（底部佔 46vh），把中心點往下偏移半個面板高，點位就會落在露出來的上半部中央
+        const visibleBottomOffset = isCollapsed ? 54 : window.innerHeight * 0.46;
+        return map.unproject(targetPt.add([0, visibleBottomOffset / 2]), zoom);
+      } else {
+        // 電腦版：左側面板展開時（寬度 360px + 16px 邊距），把中心點往左偏移半個面板寬，點位就會落在露出來的右側中央
+        const leftOffset = isCollapsed ? 0 : 376;
+        return map.unproject(targetPt.add([-leftOffset / 2, 0]), zoom);
+      }
+    }
+
     // 格式化日期：將個位數月/日補零為 01/08 格式
     function formatTwoDigitDate(dateStr) {
       if (!dateStr) return '';
@@ -549,11 +558,8 @@
     }
 
     function classifyPoint(lat, lng) {
-      // 庫克海峽渡輪（僅限南島 Picton 與北島 Wellington 之間海域）
       if (lat >= -41.45 && lat <= -41.05 && lng >= 174.03 && lng <= 174.76) return 'ferry';
-      // 奧克蘭市區 ➔ 奧克蘭機場大眾運輸（精準鎖定西側 20 號公路走廊與機場，不影響東側火車鐵軌）
       if (lat >= -37.02 && lat <= -36.84 && lng >= 174.71 && lng <= 174.825) {
-        // 排除東側鐵路走廊（Ōtāhuhu / Mount Wellington / Strand 車站線）
         const isEasternRail =
           (lat < -36.935 && lng > 174.815) ||
           (lat >= -36.935 && lat < -36.895 && lng > 174.815) ||
@@ -561,7 +567,6 @@
           (lat >= -36.860 && lng > 174.773);
         if (!isEasternRail) return 'transit';
       }
-      // 北島觀光火車主幹線（Wellington ➔ Auckland Strand 全段）
       if (lat > -41.35 && lng >= 174.70) return 'train';
       return 'drive';
     }
@@ -621,15 +626,13 @@
     const cacheBuster = `?v=${Date.now()}`;
 
     Promise.all([
-      fetch(`data/spot.geojson?v=${Date.now()}` + cacheBuster).then(r => r.json()),
-      fetch(`data/route.geojson?v=${Date.now()}` + cacheBuster).then(r => r.json()),
-      fetch(`data/jetboat_compare.geojson?v=${Date.now()}` + cacheBuster).then(r => r.json()).catch(() => null)
+      fetch(`data/spot.geojson` + cacheBuster).then(r => r.json()),
+      fetch(`data/route.geojson` + cacheBuster).then(r => r.json()),
+      fetch(`data/jetboat_compare.geojson` + cacheBuster).then(r => r.json()).catch(() => null)
     ]).then(([spotData, routeData, jetboatData]) => {
 
-      // 渲染快艇比較表格（自動相容所有常見欄位名稱並補足特色亮點）
       renderJetboatTable(jetboatData);
 
-      // 載入景點點位 (spot.geojson)，固定掛載於最上層 spotPane
       const categories = new Set(['全部']);
       const stayWaypoints = [];
 
@@ -709,7 +712,7 @@
             const idx = allSpots.indexOf(spotObj);
             if (idx !== -1) highlightSpotCard(idx, true);
             const targetZoom = Math.max(map.getZoom(), 14);
-            map.setView(layer.getLatLng(), targetZoom, { animate: true, duration: 0.55, easeLinearity: 0.25 });
+            map.setView(getOffsetCenter(layer.getLatLng(), targetZoom), targetZoom, { animate: true, duration: 0.55, easeLinearity: 0.25 });
           });
           layer.on('popupclose', () => {
             if (activeSpotIndex === allSpots.indexOf(spotObj)) {
@@ -754,7 +757,6 @@
       renderCategoryPills(Array.from(categories));
       applyFilters();
 
-      // 載入合併後的路線資料 (route.geojson)，固定掛載於較低層級 routePane，絕不遮擋景點圓點
       const allBounds = L.latLngBounds();
       const finalSegments = [];
 
@@ -918,7 +920,6 @@
           </div>
         `);
 
-        // 懸浮路線時僅加粗線條，不呼叫 bringToFront()，確保景點圓點永遠在最上層
         polyline.on('mouseover', function () {
           this.setStyle({ weight: 7.0, opacity: 1 });
         });
@@ -942,7 +943,8 @@
 
     function flyToJetboat(lng, lat) {
       closeJetboatModal();
-      map.flyTo([lat, lng], 14, { duration: 1.2 });
+      const targetZoom = 14;
+      map.flyTo(getOffsetCenter(L.latLng(lat, lng), targetZoom), targetZoom, { duration: 1.0 });
     }
 
     function renderJetboatTable(geoData) {
@@ -964,7 +966,6 @@
         const duration = p.Duration || p.duration || p.時間 || '';
         const price = p.Price || p.price || p.價格 || '';
 
-        // 優先讀取常見特色欄位，若均為空則自動提取其餘未被前兩欄使用的屬性文字
         let highlight = p.Highlight || p.highlight || p.Highlights || p.highlights ||
                         p.Feature || p.feature || p.Features || p.features ||
                         p.Specialty || p.specialty || p.Pros || p.pros ||
@@ -1078,8 +1079,9 @@
       const item = allSpots[index];
       if (!item) return;
       highlightSpotCard(index, false);
-      map.flyTo(item.latlng, 14, { duration: 1.2 });
-      setTimeout(() => { item.layer.openPopup(); }, 600);
+      const targetZoom = 14;
+      map.flyTo(getOffsetCenter(item.latlng, targetZoom), targetZoom, { duration: 1.0 });
+      setTimeout(() => { item.layer.openPopup(); }, 550);
     }
 
     function switchTab(tabName, btn) {
@@ -1092,10 +1094,10 @@
     function toggleSidebar() {
       const sb = document.getElementById('sidebar');
       const btn = document.getElementById('toggleBtn');
-      sb.classList.toggle('collapsed');
-      btn.textContent = sb.classList.contains('collapsed') ? '展開面板' : '收合面板';
+      const collapsed = sb.classList.toggle('collapsed');
+      document.body.classList.toggle('sidebar-collapsed', collapsed);
+      btn.textContent = collapsed ? '展開面板' : '收合面板';
     }
-  
-    </script>
+  </script>
 </body>
 </html>
