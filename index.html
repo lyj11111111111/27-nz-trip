@@ -2,17 +2,24 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>2027 紐西蘭環島自駕與探索地圖</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background-color: #f8fafc;
       overflow: hidden;
     }
-    #map { width: 100vw; height: 100vh; background: #f1f5f9; }
+    #map {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #f1f5f9;
+    }
 
     /* 電腦版：左側玻璃擬態導覽面板 */
     .sidebar {
@@ -134,7 +141,7 @@
       border-color: #0f766e;
     }
 
-    /* 景點卡片 */
+    /* 景點卡片（無陰影純框線版） */
     .spot-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -142,13 +149,27 @@
       padding: 10px 12px;
       margin-bottom: 8px;
       cursor: pointer;
-      transition: all 0.18s;
+      box-shadow: none !important;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.16s ease,
+                  border-color 0.16s ease !important;
+      position: relative;
     }
-    .spot-card:hover {
-      border-color: #0f766e;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+    .spot-card:hover:not(.active) {
+      background-color: #ffffff !important;
+      border: 1.5px solid #334155 !important;
+      box-shadow: none !important;
+      transform: translateY(-2px) !important;
     }
+    .spot-card.active {
+      background: #ffffff !important;
+      border: 2px solid #0f766e !important;
+      border-left: 7px solid #0f766e !important;
+      box-shadow: none !important;
+      transform: translateY(-2px) !important;
+      z-index: 10 !important;
+    }
+    .spot-card.active .spot-title { color: #0f766e !important; }
     .spot-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .spot-title { font-size: 14px; font-weight: 700; color: #1e293b; }
     .spot-date { font-size: 11px; font-weight: 700; color: #0369a1; margin-right: 5px; }
@@ -162,6 +183,19 @@
       white-space: nowrap;
     }
     .spot-note { font-size: 12px; color: #64748b; margin-top: 4px; line-height: 1.45; }
+
+    /* 搜尋框與分類篩選列置頂 (Sticky) */
+    #tab-spots { padding-top: 0 !important; }
+    .sticky-filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      margin: 0 -14px 10px -14px;
+      padding: 12px 14px 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sticky-filter-bar .filter-pills { margin-bottom: 0 !important; }
 
     /* 分區攻略與穿著卡片 */
     .guide-card {
@@ -192,8 +226,9 @@
 
     /* 路線圖例面板 */
     .legend-box {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       padding: 9px 12px;
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(15, 23, 42, 0.12);
@@ -274,10 +309,7 @@
       align-items: center;
       justify-content: center;
     }
-    .modal-body {
-      padding: 14px 18px 18px;
-      overflow-y: auto;
-    }
+    .modal-body { padding: 14px 18px 18px; overflow-y: auto; }
     .comp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 8px; overflow: hidden; }
     .comp-table th { background: #0f766e; color: #fff; padding: 9px 10px; text-align: left; }
     .comp-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; color: #334155; vertical-align: top; line-height: 1.5; }
@@ -285,7 +317,9 @@
 
     .leaflet-top.leaflet-left { top: auto; bottom: 130px; left: auto; right: 16px; }
 
-    /* 手機版響應式 UI */
+    /* ============================================================
+       手機版響應式 UI（統一使用 fixed + dvh，確保 Safari/Chrome 完全一致）
+       ============================================================ */
     @media (max-width: 768px) {
       .sidebar {
         top: auto;
@@ -293,91 +327,62 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        height: 46vh;
+        height: 46dvh;
         border-radius: 20px 20px 0 0;
         transform: translateY(0);
       }
       .sidebar.collapsed {
-        transform: translateY(calc(46vh - 54px));
-      }
-      .toggle-btn {
-        top: auto;
-        bottom: calc(46vh + 10px);
-        left: 12px;
-        padding: 6px 11px;
-        font-size: 12px;
-      }
-      .sidebar.collapsed + .toggle-btn {
-        left: 12px;
-        bottom: 64px;
+        transform: translateY(calc(100% - 54px));
       }
       .sidebar-header {
-        padding: 12px 16px 10px;
+        height: 54px;
+        padding: 0 16px;
         display: flex;
         justify-content: space-between;
         align-items: center;
       }
       .sidebar-header h1 { font-size: 15px; }
       .sidebar-header p { font-size: 11px; margin-top: 0; }
+
+      .toggle-btn {
+        top: auto;
+        left: 12px;
+        bottom: calc(46dvh + 10px);
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      .sidebar.collapsed + .toggle-btn {
+        left: 12px;
+        bottom: 64px;
+      }
+
       .leaflet-top.leaflet-left {
         top: 12px;
         bottom: auto;
         left: 12px;
         right: auto;
       }
-      /* 手機版：面板展開時（預設狀態），直接隱藏右下角的圖例與版權文字，避免擋住面板 */
+
+      /* 面板展開時：隱藏右下角圖例與版權文字，完全不遮擋面板 */
       .leaflet-bottom.leaflet-right {
-        display: none;ƒƒƒf
+        display: none !important;
       }
-      /* 手機版：面板收合後，圖例重新顯示並貼在右下角（深綠標題列上方） */
+
+      /* 面板收合時：固定貼齊深綠標題列 (54px) 上方 12px，跨瀏覽器高度一致 */
       body.sidebar-collapsed .leaflet-bottom.leaflet-right {
-        display: block;
-        bottom: 150px;
-        right: 8px;
+        display: block !important;
+        position: fixed !important;
+        bottom: 66px !important;
+        right: 12px !important;
+        margin: 0 !important;
+        z-index: 950 !important;
       }
-    }
-
-    /* === 景點卡片：無陰影純框線版（游標懸浮 Hover vs 點擊選中 Active） === */
-    .spot-card {
-      box-shadow: none !important;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.16s ease,
-                  border-color 0.16s ease !important;
-      position: relative;
-    }
-    .spot-card:hover:not(.active) {
-      background-color: #ffffff !important;
-      border: 1.5px solid #334155 !important;
-      box-shadow: none !important;
-      transform: translateY(-2px) !important;
-    }
-    .spot-card.active {
-      background: #ffffff !important;
-      border: 2px solid #0f766e !important;
-      border-left: 7px solid #0f766e !important;
-      box-shadow: none !important;
-      transform: translateY(-2px) !important;
-      z-index: 10 !important;
-    }
-    .spot-card.active .spot-title {
-      color: #0f766e !important;
-    }
-
-    /* === 搜尋框與分類篩選列置頂 (Sticky，無縫緊貼分頁列) === */
-    #tab-spots {
-      padding-top: 0 !important;
-    }
-    .sticky-filter-bar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: #ffffff;
-      margin: 0 -16px 10px -16px;
-      padding: 12px 16px 10px 16px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .sticky-filter-bar .filter-pills {
-      margin-bottom: 0 !important;
+      body.sidebar-collapsed .leaflet-bottom.leaflet-right .leaflet-control {
+        margin: 0 !important;
+      }
+      body.sidebar-collapsed .leaflet-control-attribution {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -443,7 +448,7 @@
   <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">收合面板</button>
   <div id="map"></div>
 
-  <!-- 快艇比較彈跳視窗（點擊 Shotover Jet 彈窗內按鈕開啟） -->
+  <!-- 快艇比較彈跳視窗 -->
   <div class="modal-backdrop" id="jetboatModal" onclick="if(event.target === this) closeJetboatModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -460,7 +465,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
   <script>
     const googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
       maxZoom: 20,
@@ -480,7 +484,6 @@
       layers: [googleStreets]
     });
 
-    // 建立專屬渲染層級 Pane：路線層在下方 (420)，景點點位層永遠在最上方 (650)
     map.createPane('routePane');
     map.getPane('routePane').style.zIndex = 420;
 
@@ -522,24 +525,19 @@
       const targetPt = map.project(latlng, zoom);
 
       if (window.innerWidth <= 768) {
-        // 手機版：面板展開時（底部佔 46vh），把中心點往下偏移半個面板高，點位就會落在露出來的上半部中央
         const visibleBottomOffset = isCollapsed ? 54 : window.innerHeight * 0.46;
         return map.unproject(targetPt.add([0, visibleBottomOffset / 2]), zoom);
       } else {
-        // 電腦版：左側面板展開時（寬度 360px + 16px 邊距），把中心點往左偏移半個面板寬，點位就會落在露出來的右側中央
         const leftOffset = isCollapsed ? 0 : 376;
         return map.unproject(targetPt.add([-leftOffset / 2, 0]), zoom);
       }
     }
 
-    // 格式化日期：將個位數月/日補零為 01/08 格式
     function formatTwoDigitDate(dateStr) {
       if (!dateStr) return '';
       const s = String(dateStr).trim();
       const m = s.match(/^(\d{1,2})\/(\d{1,2})$/);
-      if (m) {
-        return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}`;
-      }
+      if (m) return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}`;
       return s;
     }
 
@@ -604,10 +602,7 @@
       let minDist = Infinity;
       nzLandmarks.forEach(lm => {
         const d = latlng.distanceTo(L.latLng(lm.lat, lm.lng));
-        if (d < minDist) {
-          minDist = d;
-          bestName = lm.name;
-        }
+        if (d < minDist) { minDist = d; bestName = lm.name; }
       });
       return bestName;
     }
@@ -673,11 +668,7 @@
 
           if (!isMobile) {
             const hoverLabel = date ? `[${date}] ${title}` : title;
-            layer.bindTooltip(hoverLabel, {
-              direction: 'top',
-              offset: [0, -8],
-              className: 'spot-tooltip'
-            });
+            layer.bindTooltip(hoverLabel, { direction: 'top', offset: [0, -8], className: 'spot-tooltip' });
           }
 
           layer.on('mouseover', function () {
@@ -724,12 +715,9 @@
           });
 
           const spotObj = {
-            title,
-            date,
-            category: cat,
+            title, date, category: cat,
             note: timeWindow || origNote || '',
-            latlng: layer.getLatLng(),
-            layer
+            latlng: layer.getLatLng(), layer
           };
           allSpots.push(spotObj);
 
@@ -744,10 +732,8 @@
         const da = a.date || '99/99';
         const db = b.date || '99/99';
         if (da !== db) return da.localeCompare(db);
-        const ta = String(a.note || '');
-        const tb = String(b.note || '');
-        const ma = ta.match(/(\d{1,2}:\d{2})/);
-        const mb = tb.match(/(\d{1,2}:\d{2})/);
+        const ma = String(a.note || '').match(/(\d{1,2}:\d{2})/);
+        const mb = String(b.note || '').match(/(\d{1,2}:\d{2})/);
         if (ma && mb) {
           const padA = ma[1].padStart(5, '0');
           const padB = mb[1].padStart(5, '0');
@@ -761,7 +747,6 @@
 
       const allBounds = L.latLngBounds();
       const finalSegments = [];
-
       const splitTargets = [
         ...stayWaypoints.map(s => ({ latlng: s.latlng })),
         { latlng: L.latLng(-41.2924, 174.0018) }
@@ -802,14 +787,11 @@
           modeBlocks.forEach(block => {
             if (presetTitle && block.mode === 'drive' && presetTitle !== 'South Island Loop (Continue)') {
               finalSegments.push({
-                mode: 'drive',
-                latlngs: block.latlngs,
-                customTitle: presetTitle,
-                customLabel: presetDay || '南島自駕公路'
+                mode: 'drive', latlngs: block.latlngs,
+                customTitle: presetTitle, customLabel: presetDay || '南島自駕公路'
               });
               return;
             }
-
             if (block.mode !== 'drive') {
               finalSegments.push({ mode: block.mode, latlngs: block.latlngs });
               return;
@@ -821,10 +803,7 @@
               let minD = 8000;
               block.latlngs.forEach((pt, idx) => {
                 const d = pt.distanceTo(target.latlng);
-                if (d < minD) {
-                  minD = d;
-                  bestIdx = idx;
-                }
+                if (d < minD) { minD = d; bestIdx = idx; }
               });
               if (bestIdx > 5 && bestIdx < block.latlngs.length - 5) {
                 splitIndices.add(bestIdx);
@@ -841,9 +820,7 @@
 
             for (let i = 0; i < cleanIndices.length - 1; i++) {
               const subPts = block.latlngs.slice(cleanIndices[i], cleanIndices[i + 1] + 1);
-              if (subPts.length > 1) {
-                finalSegments.push({ mode: 'drive', latlngs: subPts });
-              }
+              if (subPts.length > 1) finalSegments.push({ mode: 'drive', latlngs: subPts });
             }
           });
         });
@@ -853,10 +830,8 @@
         const distKm = calcLineDistanceKm(seg.latlngs);
         if (distKm < 1) return;
 
-        const startPt = seg.latlngs[0];
-        const endPt = seg.latlngs[seg.latlngs.length - 1];
-        const startTown = getNearestEnglishTown(startPt);
-        const endTown = getNearestEnglishTown(endPt);
+        const startTown = getNearestEnglishTown(seg.latlngs[0]);
+        const endTown = getNearestEnglishTown(seg.latlngs[seg.latlngs.length - 1]);
 
         let cleanRouteTitle = seg.customTitle || (
           startTown === endTown ? `${startTown} Local Loop` : `${startTown} ➔ ${endTown}`
@@ -865,6 +840,7 @@
         let style = { pane: 'routePane', color: '#2563eb', weight: 3.8, opacity: 0.82, dashArray: '14, 6', lineCap: 'butt' };
         let modeLabel = seg.customLabel || '南島自駕公路';
         let estDuration = formatDuration(distKm / 68);
+        let displayDist = distKm.toFixed(1);
 
         if (seg.mode === 'ferry') {
           style = { pane: 'routePane', color: '#0d9488', weight: 4.5, opacity: 0.95, dashArray: '14, 6' };
@@ -873,6 +849,8 @@
         } else if (seg.mode === 'train') {
           style = { pane: 'routePane', color: '#ea580c', weight: 4.5, opacity: 0.95, dashArray: '14, 6', lineCap: 'butt' };
           modeLabel = '北島觀光火車 (Northern Explorer)';
+          cleanRouteTitle = 'Wellington ➔ Auckland';
+          displayDist = '681.0';
           estDuration = '約 10 小時 45 分';
         } else if (seg.mode === 'transit') {
           style = { pane: 'routePane', color: '#9333ea', weight: 4.5, opacity: 0.95, dashArray: '14, 6' };
@@ -887,13 +865,13 @@
           <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:2px;">${cleanRouteTitle}</div>
           <div style="font-size:11px; color:#cbd5e1; margin-bottom:5px;">行程區段：${modeLabel}</div>
           <div style="font-size:12px; color:#ffffff; border-top:1px solid rgba(255,255,255,0.15); padding-top:4px;">
-            當日預估距離：<strong>${distKm.toFixed(1)} 公里</strong><br/>
+            當日預估距離：<strong>${displayDist} 公里</strong><br/>
             當日預估車程：<strong>${estDuration}</strong>
           </div>
         `;
-if (!isMobile) {
-  polyline.bindTooltip(infoHtml, { sticky: true, className: 'spot-tooltip' });
-}       
+        if (!isMobile) {
+          polyline.bindTooltip(infoHtml, { sticky: true, className: 'spot-tooltip' });
+        }
         polyline.bindPopup(`
           <div class="popup-card">
             <div class="popup-header">
@@ -901,18 +879,14 @@ if (!isMobile) {
             </div>
             <div class="popup-title">${cleanRouteTitle}</div>
             <div class="popup-note">
-              當日預估距離：<strong>${distKm.toFixed(1)} 公里</strong><br/>
+              當日預估距離：<strong>${displayDist} 公里</strong><br/>
               當日預估車程：<strong>${estDuration}</strong>
             </div>
           </div>
         `);
 
-        polyline.on('mouseover', function () {
-          this.setStyle({ weight: 7.0, opacity: 1 });
-        });
-        polyline.on('mouseout', function () {
-          this.setStyle(style);
-        });
+        polyline.on('mouseover', function () { this.setStyle({ weight: 7.0, opacity: 1 }); });
+        polyline.on('mouseout', function () { this.setStyle(style); });
       });
 
       if (allBounds.isValid()) {
@@ -920,13 +894,8 @@ if (!isMobile) {
       }
     });
 
-    function openJetboatModal() {
-      document.getElementById('jetboatModal').classList.add('open');
-    }
-
-    function closeJetboatModal() {
-      document.getElementById('jetboatModal').classList.remove('open');
-    }
+    function openJetboatModal() { document.getElementById('jetboatModal').classList.add('open'); }
+    function closeJetboatModal() { document.getElementById('jetboatModal').classList.remove('open'); }
 
     function flyToJetboat(lng, lat) {
       closeJetboatModal();
@@ -937,14 +906,12 @@ if (!isMobile) {
     function renderJetboatTable(geoData) {
       const container = document.getElementById('jetboatContainer');
       const features = (geoData && geoData.features) ? geoData.features : [];
-
       if (features.length === 0) {
         container.innerHTML = `<div style="color:#64748b; font-size:12px;">尚未載入快艇比較資料 (data/jetboat_compare.geojson)</div>`;
         return;
       }
 
       const usedKeys = new Set(['Name', 'name', '公司', 'Location', 'location', '地點', 'Duration', 'duration', '時間', 'Price', 'price', '價格', 'Lat', 'Lng', 'lat', 'lng', 'Google_Maps_URL', 'url']);
-
       const rowsHtml = features.map(f => {
         const p = f.properties || {};
         const coords = (f.geometry && f.geometry.coordinates) ? f.geometry.coordinates : [168.6626, -45.0312];
@@ -957,14 +924,11 @@ if (!isMobile) {
                         p.Feature || p.feature || p.Features || p.features ||
                         p.Specialty || p.specialty || p.Pros || p.pros ||
                         p.特色 || p.特色亮點 || p.亮點 || p.簡介 || p.description || p.Note || p.note || '';
-
         if (!highlight) {
-          const extraParts = Object.entries(p)
+          highlight = Object.entries(p)
             .filter(([k, v]) => !usedKeys.has(k) && v !== null && v !== undefined && String(v).trim() !== '')
-            .map(([k, v]) => `${v}`);
-          highlight = extraParts.join('；');
+            .map(([k, v]) => `${v}`).join('；');
         }
-
         return `
           <tr style="cursor:pointer;" onclick="flyToJetboat(${coords[0]}, ${coords[1]})">
             <td style="width:34%;"><strong>${name}</strong>${loc ? `<br><span style="color:#0f766e; font-size:11px;">${loc}</span>` : ''}</td>
@@ -976,32 +940,21 @@ if (!isMobile) {
 
       container.innerHTML = `
         <table class="comp-table">
-          <thead>
-            <tr>
-              <th>項目／地點</th>
-              <th>時間／費用</th>
-              <th>特色亮點</th>
-            </tr>
-          </thead>
+          <thead><tr><th>項目／地點</th><th>時間／費用</th><th>特色亮點</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       `;
     }
 
     function renderCategoryPills(categories) {
-      const container = document.getElementById('categoryPills');
-      container.innerHTML = categories.map(cat => `
-        <button class="pill ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">
-          ${cat}
-        </button>
+      document.getElementById('categoryPills').innerHTML = categories.map(cat => `
+        <button class="pill ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>
       `).join('');
     }
 
     function selectCategory(cat) {
       selectedCategory = cat;
-      document.querySelectorAll('.pill').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.trim() === cat);
-      });
+      document.querySelectorAll('.pill').forEach(btn => btn.classList.toggle('active', btn.textContent.trim() === cat));
       applyFilters();
     }
 
@@ -1015,12 +968,8 @@ if (!isMobile) {
                          String(item.note).toLowerCase().includes(keyword) ||
                          String(item.date).toLowerCase().includes(keyword);
         const isVisible = matchCat && matchKey;
-
-        if (isVisible) {
-          if (!spotGroup.hasLayer(item.layer)) spotGroup.addLayer(item.layer);
-        } else {
-          if (spotGroup.hasLayer(item.layer)) spotGroup.removeLayer(item.layer);
-        }
+        if (isVisible) { if (!spotGroup.hasLayer(item.layer)) spotGroup.addLayer(item.layer); }
+        else { if (spotGroup.hasLayer(item.layer)) spotGroup.removeLayer(item.layer); }
         return isVisible;
       });
 
@@ -1029,18 +978,14 @@ if (!isMobile) {
         return;
       }
 
-      container.innerHTML = filtered.map((item) => {
+      container.innerHTML = filtered.map(item => {
         const realIdx = allSpots.indexOf(item);
         const isActive = (realIdx === activeSpotIndex) ? ' active' : '';
         return `
         <div class="spot-card${isActive}" data-spot-idx="${realIdx}" onclick="flyToSpot(${realIdx})">
           <div class="spot-card-header">
-            <div class="spot-title">
-              ${item.date ? `<span class="spot-date">${item.date}</span>` : ''}${item.title}
-            </div>
-            <span class="spot-badge" style="color:${getCategoryColor(item.category)}; border:1px solid ${getCategoryColor(item.category)}33;">
-              ${item.category}
-            </span>
+            <div class="spot-title">${item.date ? `<span class="spot-date">${item.date}</span>` : ''}${item.title}</div>
+            <span class="spot-badge" style="color:${getCategoryColor(item.category)}; border:1px solid ${getCategoryColor(item.category)}33;">${item.category}</span>
           </div>
           ${item.note ? `<div class="spot-note">${item.note}</div>` : ''}
         </div>
@@ -1049,16 +994,13 @@ if (!isMobile) {
     }
 
     let activeSpotIndex = null;
-
     function highlightSpotCard(index, shouldScroll = false) {
       activeSpotIndex = index;
       document.querySelectorAll('.spot-card.active').forEach(el => el.classList.remove('active'));
       const targetCard = document.querySelector(`.spot-card[data-spot-idx="${index}"]`);
       if (targetCard) {
         targetCard.classList.add('active');
-        if (shouldScroll) {
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        if (shouldScroll) targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
