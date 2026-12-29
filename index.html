@@ -327,12 +327,12 @@
       }
       /* 手機版：面板展開時（預設狀態），直接隱藏右下角的圖例與版權文字，避免擋住面板 */
       .leaflet-bottom.leaflet-right {
-        display: none;
+        display: none;ƒƒƒf
       }
       /* 手機版：面板收合後，圖例重新顯示並貼在右下角（深綠標題列上方） */
       body.sidebar-collapsed .leaflet-bottom.leaflet-right {
         display: block;
-        bottom: 120px;
+        bottom: 150px;
         right: 8px;
       }
     }
@@ -893,23 +893,7 @@
         `;
 if (!isMobile) {
   polyline.bindTooltip(infoHtml, { sticky: true, className: 'spot-tooltip' });
-}        if (typeof L.polylineDecorator === 'function') {
-          L.polylineDecorator(polyline, {
-            patterns: [{
-              offset: '25%',
-              repeat: 120,
-              symbol: L.Symbol.arrowHead({
-                pixelSize: 9,
-                polygon: true,
-                pathOptions: {
-                  stroke: false,
-                  fillOpacity: 0.95,
-                  color: polyline.options.color || '#2563eb'
-                }
-              })
-            }]
-          }).addTo(map);
-        }
+}       
         polyline.bindPopup(`
           <div class="popup-card">
             <div class="popup-header">
